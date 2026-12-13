@@ -483,6 +483,235 @@ body {
     color: #4A5568;
 }
 
+* Contenedor de la órbita */
+
+.tool-category .tools-grid {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+
+
+/* Cada tarjeta .tool */
+.tool-category .tool {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 120px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  user-select: none;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.tool-category .tool img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.tool-category .tool span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Asegura que el slider no oculte ni recorte las 4 tarjetas */
+.tools-slider {
+  width: 100%;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+/* Cuadrícula 2x2: siempre muestra los 4 bloques al mismo tiempo */
+.category-container {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+  margin-top: 2rem !important;
+  transform: none !important;
+  width: 100% !important;
+}
+
+/* Cada bloque visible en su propio espacio */
+.category-container .tool-category {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+  left: auto !important;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 28px;
+  padding: 24px 16px 28px;
+  min-height: 290px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.category-container .tool-category h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+
+.category-container .tools-grid {
+  position: relative;
+  width: 100%;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-container .orbit-ring {
+  position: absolute;
+  width: 250px;
+  height: 76px;
+  border: 1.5px solid rgba(100, 116, 139, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.category-container .tool {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 74px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  user-select: none;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.category-container .tool img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.category-container .tool span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.1;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .category-container {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .category-container .orbit-ring {
+    width: 210px;
+    height: 66px;
+  }
+}
+
+/* Contenedor de la órbita dentro de cada tarjeta */
+.category-container .tools-grid {
+  position: relative;
+  width: 100%;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Aro elíptico: ancho = rx * 2 (250px), alto = ry * 2 (76px) */
+.category-container .orbit-ring {
+  position: absolute;
+  width: 250px;
+  height: 76px;
+  border: 1.5px solid rgba(100, 116, 139, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Tarjetas de cada herramienta */
+.category-container .tool {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 74px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  user-select: none;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.category-container .tool img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.category-container .tool span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Responsive para celulares */
+@media (max-width: 768px) {
+  .category-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .category-container .orbit-ring {
+    width: 210px;
+    height: 66px;
+  }
+}
+
+/* Ajuste automático para celulares */
+@media (max-width: 640px) {
+  .tool-category .tools-grid { height: 230px; }
+  .tool-category .orbit-ring { width: 300px; height: 110px; }
+  .tool-category .tool { width: 82px; height: 92px; }
+  .tool-category .tool img { width: 34px; height: 34px; }
+}
+
+
+
 @keyframes scroll-carousel {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
